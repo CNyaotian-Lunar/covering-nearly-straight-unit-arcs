@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.1in}\setlength{\oddsidemargin}{.2in}
+\setlength{\textheight}{8.65in}\setlength{\topmargin}{-.55in}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\hfill$\square$\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\B}{\mathcal B}
+\newcommand*{\PaperTitle}{Covering nearly straight unit arcs}
+\newcommand*{\Subtitle}{A nine-segment test and an absolutely convergent series\\ for unit arcs with prescribed chord}
+\newcommand*{\ShortTitle}{Covering nearly straight unit arcs}
+\newcommand*{\AuthorName}{Haitian Sun}
+\newcommand*{\ShortAuthor}{H. Sun}
+\newcommand*{\Affiliation}{Independent Researcher, China}
+\newcommand*{\Contact}{CNyaotian@163.com}
+\newcommand*{\Version}{Preprint}
+
+\newcommand*{\Keywords}{convex covers, rectifiable arcs, Dirichlet energy, polygonal witnesses}
+% Plain PDF strings. Override when the displayed title contains TeX.
+\newcommand*{\PDFTitle}{Covering nearly straight unit arcs: A nine-segment test and an absolutely convergent series for unit arcs with prescribed chord}
+\newcommand*{\PDFAuthor}{\AuthorName}
+\pagestyle{myheadings}\markright{\small \ShortAuthor\quad / \quad \ShortTitle\hfill \Version\quad}
+\emergencystretch=2em
+\begin{document}
+\special{pdf:docinfo << /Title (\PDFTitle) /Author (\PDFAuthor) /Keywords (\Keywords) >>}
+\begin{center}
+{\LARGE \PaperTitle}\\[6pt]
+\ifx\Subtitle\empty\else{\large \Subtitle}\\[12pt]\fi
+\AuthorName\\
+{\small\itshape \Affiliation}\ifx\Contact\empty\else\\
+{\small\texttt{\Contact}}\fi\\[5pt]
+{\small \Version}
+\end{center}
+\begin{abstract}
+We determine the leading coefficient of the minimum area of a convex cover for all unit arcs with a prescribed chord as the chord length tends to one. A transverse rescaling turns small rotations into shears and replaces the arcs by graphs of bounded Dirichlet energy. Whenever a compact convex set fails to cover these graphs, a polygonal graph with at most nine segments witnesses the failure. Discretizing these witnesses gives an absolutely convergent series with explicit two-sided error bounds. The limit, the witness theorem and the series are formalized in Lean.
+\end{abstract}
+\section{The covering constant}
+A unit arc is a continuous map from $[0,1]$ to the Euclidean plane whose length, the supremum of the sums of successive chord lengths over finite partitions, is one. Its chord length is the distance between its endpoints. For $t\in[0,1]$, let $H(t)$ be the infimum of the areas of convex sets which cover every such arc of chord length $t$.
+Ognissanti \cite[Corollary 2.4 and Question 5.3]{o} gives the bounds
+\[
+ \frac t4\sqrt{1-t^2}\le H(t)\le\frac{\pi}4\sqrt{1-t^2}
+\]
+and asks for the limit of $H(t)/\sqrt{1-t}$ as $t$ tends to one from below. We allow self-intersections and repetitions. Each curve may undergo its own Euclidean isometry, including a reflection. The covering set is common to all curves.
+
+Our answer to Question 5.3 is
+\[
+ \lim_{t\uparrow1}\frac{H(t)}{\sqrt{1-t}}
+ =\sqrt2\left(\frac14+\sum_{j\ge1}(Q_{2^{j+1}}-Q_{2^j})\right).
+\]
+Here $Q_n$ is a negative power mean of finitely many rational polygon areas, defined in Section~\ref{series}. The first grid gives $Q_2=1/4$. The next gives $0.373822936951683\le Q_4<0.373822936951684$ by rational arithmetic. These values illustrate the construction. For certified error bounds we use grids with $n\ge16$.
+
+The circular-arc estimate in the earlier version \cite[Corollary 2.4]{o2} already gives the stronger lower limit $1/\sqrt6$. We obtain a limit with a quantitative remainder and express it by a series with effective truncation bounds.
+
+The role of polygonal arcs changes in this limit. Panraksa, Wetzel and Wichiramala \cite{pww} showed that in the unrestricted Euclidean worm problem no fixed number of segments suffices to test coverage. Here the limiting energy and the freedom to shear yield a test with at most nine segments. The test family is still infinite.
+
+The scale $\sqrt{1-t^2}$ is dictated by the transverse velocity of a unit-speed arc. At this scale the longitudinal coordinate approaches arclength uniformly. A rotation through an angle comparable to the transverse scale still moves one endpoint a bounded vertical distance relative to the other. The following definition retains precisely this freedom.
+
+Let $\B$ consist of absolutely continuous functions $f$ on $[0,1]$ satisfying
+\[
+ f(0)=f(1)=0,\qquad E(f)=\int_0^1 f'(s)^2\,ds\le1.
+\]
+We call their graphs bridges. A placement has the form
+\begin{equation}\label{place}
+ (x,y)\mapsto(a+\sigma x,d+bx+\tau y),\qquad
+ a,b,d\in\mathbb R,\quad \sigma,\tau\in\{-1,1\}.
+\end{equation}
+These maps form a group preserving unsigned area. Write $M$ for the infimum of the areas of compact convex sets containing a placement of every bridge.
+
+\begin{theorem}\label{main}
+The infimum $M$ is attained. For $0<t<1$ and $0<\delta=1-t^2\le 1/100$,
+\[
+ \left|H(t)/\sqrt{\delta}-M\right|\le151\delta .
+\]
+In particular $c=\lim_{t\uparrow1} H(t)/\sqrt{1-t}=\sqrt2 M$.
+\end{theorem}
+The lower limit from \cite{o2} has a simple counterpart in this formulation. The bridge $f(s)=\sqrt3\,s(1-s)$ has energy one. Its graph and chord enclose area $1/\sqrt{12}$, unchanged by any placement. Hence $M\ge1/\sqrt{12}$. A bound for a single hull need not be sharp for a common cover.
+
+\section{Comparison of covering problems}
+For a nonempty compact convex set $K$ and $r,q\ge0$, write $W,Y$ for its horizontal and vertical spans. Adding $[-r,r]\times[-q,q]$ increases its area by
+\begin{equation}\label{box}
+ 2rY+2qW+4rq.
+\end{equation}
+Indeed, first extend all nonempty horizontal sections by $2r$, then all nonempty vertical sections by $2q$.
+
+\begin{lemma}\label{span}
+If $K$ contains the triangle with vertices $(0,0),(h,0),(h/2,1/2)$, $h>0$, and has area $A$, then $Y\le2A/h$ and $W\le4A$.
+\end{lemma}
+\begin{proof}
+Triangles based on the horizontal side and extending to the highest and lowest points have total area $hY/2$. For the second estimate subtract the affine function whose graph joins a leftmost to a rightmost point. This preserves area and horizontal span. The apex still lies $1/2$ above the mean height of the two base vertices. The new vertical span is at least $1/2$. The joining segment now provides a horizontal base of length $W$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set $\lambda=\sqrt{\delta}$. Align the chord with the positive horizontal axis, start at the origin and parametrize by arclength $s$. The coordinates $(x,y)$ satisfy
+\[
+ 0\le s-x(s)\le1-t,\qquad \int_0^1 y'^2=1-\int_0^1 x'^2\le1-t^2.
+\]
+Indeed $s-x(s)$ is nondecreasing and $\int x'=t$. Vertical dilation by $1/\lambda$ yields $(x(s),f(s))$ with $f=y/\lambda\in\B$, even when $x$ backtracks. Conversely $(ts,\lambda f(s))$ has length at most $\sqrt{t^2+\lambda^2 E(f)}\le1$ by Cauchy--Schwarz. Append a horizontal excursion out and back from its last endpoint to supply exactly the missing length. Every original cover must contain a copy of the initial subarc.
+
+The bridge $f(s)=\min(s,1-s)$ supplies the triangle of Lemma~\ref{span} with $h=1$ after applying the inverse placement to the cover. In the original problem the two equal sides of an isosceles triangle of base $t$ and height $\lambda/2$ form an admissible curve. Align its copy by an isometry before dilation to get $h=t$. Taking closures costs no area, and finite area forces boundedness since the sets contain a nondegenerate triangle. We may restrict to area $A\le1$ in dilated coordinates by the quoted upper bound. For bridges the total variation is at most one, so the oscillation is at most $1/2$ by equality of endpoint values. Vertical translations alone suffice for the rectangle $[0,1]\times[0,1/2]$.
+
+Conjugating an orthogonal matrix by $\mathrm{diag}(1,1/\lambda)$ gives exactly the matrices
+\[
+ \begin{pmatrix}\sigma u&-\sigma\tau\delta b\\ b&\tau u\end{pmatrix},
+ \qquad u=\sqrt{1-\delta b^2},\qquad \delta b^2\le1 .
+\]
+Indeed the first column before conjugation is $(\sigma u,\lambda b)$ and the second is either unit normal. Translations are unrestricted. In either normalized cover the endpoint height difference is $h|b|$, so $|b|\le2A/h^2\le3$. The same $b$ is available in both problems.
+
+Match translations and both signs. Compare the conjugated map on $(x(s),f(s))$ with \eqref{place} on $(s,f(s))$, using $x(s)=ts$ for the subarc in the reverse direction. We have $|f(s)|\le\sqrt{s(1-s)}$ by pairing $f'$ with $\mathbf1_{[0,s]}-s$. Since $|x|\le1$, $|x-s|\le\delta$ and $1-u\le9\delta$, the coordinate errors are at most $(1+9+3/2)\delta$ and $(3+9/2)\delta$, respectively. In each direction a single enlargement by a square of half-side $12\delta$ works for the whole family. By \eqref{box} the cost is at most
+\[
+ [24(4+2/t)+576\delta]\delta<151\delta.
+\]
+Taking the two infima proves the estimate.
+
+Finally the normalized minimizing sequence for bridges lies in a fixed box by Lemma~\ref{span}. Blaschke selection and continuity of area give a Hausdorff limit of area $M$ along a subsequence. For any fixed bridge its endpoint images bound all three placement parameters. Passing to a further subsequence gives a placement in that limit. Only this further subsequence may depend on the bridge.
+\end{proof}
+
+\section{A bound on witness complexity}
+\begin{theorem}\label{nine}
+If a nonempty compact convex set $K$ fails to cover all bridges, it misses a bridge with at most nine linear pieces.
+\end{theorem}
+\begin{proof}
+Fix a missed bridge. For each sign pair $g=(\sigma,\tau)$, the placements satisfying the two endpoint constraints form a compact set of parameters, possibly empty. The remaining point constraints are closed. The finite intersection property yields finitely many points witnessing failure for this pair. Take the union over all four pairs and include the endpoints. Linear interpolation does not increase energy by Cauchy--Schwarz on each interval.
+
+Write the resulting vertices as $(s_i,f_i)$, $0\le i\le k$. For each $g$ the affine space of tuples of placed vertices is disjoint from $K^{k+1}$. Strict separation from this compact convex product yields vectors $(u_{gi},v_{gi})$ such that
+\[
+ \sum_i u_{gi}=\sum_i v_{gi}=\sum_i s_i v_{gi}=0,
+\]
+\[
+ D_g=\sum_i\big(\sigma s_i u_{gi}+\tau f_i v_{gi}
+ -h_K(u_{gi},v_{gi})\big)>0,
+\]
+where $h_K(u,v)=\max_{(x,y)\in K}(ux+vy)$. The equalities annihilate the three unbounded directions of the affine space.
+
+Keep the slopes $p_j$ and separating vectors fixed. Vary the horizontal lengths $\ell_j\ge0$ using
+\[
+ S_i=\sum_{j=1}^i\ell_j,\qquad F_i=\sum_{j=1}^ip_j\ell_j.
+\]
+Impose $\sum_j\ell_j=1$ and for each $g$ retain $\sum_i S_i v_{gi}=0$ and the original value of $D_g$ with $(S_i,F_i)$ in place of $(s_i,f_i)$. These are at most nine linear equations. The original lengths are feasible. Minimize $\sum_j p_j^2\ell_j$ at a vertex of this compact polytope. The minimum is at most one. More than nine positive entries would admit a nonzero kernel perturbation in both directions on their support, contradicting extremality.
+
+Replace $F_i$ by $F_i-S_iF_k$. Both endpoints now have height zero. Each separation margin is unchanged by the shear balance, and the energy is $\sum_j p_j^2\ell_j-F_k^2\le1$. Zero lengths give repeated vertices, which may retain distinct separating vectors. Thus none of the four sign pairs can succeed.
+\end{proof}
+This bounds the number of pieces in a single witness. It does not bound the number of bridges needed to certify optimality of a cover.
+
+\section{An effective series}\label{series}
+We first discretize the shapes, then the placements. Taking a large negative power mean in place of the minimum lets us write the answer using finite sums and roots. The exponent will absorb the number of placements.
+
+For each $n=2,4,8,\ldots$ form all lists of at most nine integer steps $(h_i,k_i)$ with
+\[
+ h_i\ge1,\qquad \sum h_i=n,\qquad \sum k_i=0,\qquad \sum k_i^2/h_i\le n.
+\]
+This is finite since $|k_i|\le n$. Take the convex hull of the partial sums divided by $n$, including the origin. Each underlying graph is a bridge. Discard duplicate hulls, keep the inclusion-maximal ones and retain one representative per orbit under $x\mapsto1-x$ and $y\mapsto-y$. Choose the lexicographically first sorted vertex list. Every discarded hull is contained in a reflected representative, allowing the identity.
+
+For each of the $m$ representatives independently choose $a,b,d$ in $\{0,1/n,\ldots,1\}$ and both signs in
+\[
+ (x,y)\mapsto(a+1/2+\sigma(x-1/2),(1-x)b+xd+\tau y).
+\]
+Let $V_\omega$ be the area of the joint convex hull for the tuple of choices $\omega$. The central tent occurs on every such grid. Its hull is therefore contained in some representative up to reflection, giving $1/4\le V_\omega$ by area preservation. All images lie in $[0,2]\times[-1/2,3/2]$. Define
+\[
+ L=4(n+1)^3,\quad p=mn^3,\quad
+ Q_n=\left(L^{-m}\sum_\omega V_\omega^{-p}\right)^{-1/p},
+ \qquad F_n=L^{1/n^3}.
+\]
+The sum counts choices with multiplicity. Each area is rational by the polygon area formula.
+\begin{theorem}
+We have the absolutely convergent expansion
+\[
+ c=\sqrt2\left(\frac14+\sum_{j=1}^{\infty}(Q_{2^{j+1}}-Q_{2^j})\right).
+\]
+For dyadic $n\ge16$,
+\[
+ Q_n/F_n-3/n-1/n^2\le M\le Q_n+84/n+416/n^2 .
+\]
+\end{theorem}
+\begin{proof}
+Writing $v=\min_\omega V_\omega$, comparison with the largest summand and with $L^m$ copies of it gives $v\le Q_n\le F_nv$. By Lemma~\ref{span} and $M\le1/2$ we can translate a normalized optimal cover into $[0,2]\times[0,1]$. Each representative admits real parameters $a,b,d\in[0,1]$ specifying the leftmost abscissa and endpoint heights. Rounding to the nearest grid point moves either coordinate by at most $1/(2n)$ by convex interpolation. Equation~\eqref{box} gives $v\le M+3/n+1/n^2$.
+
+Take any bridge with at most nine pieces of positive horizontal lengths $\ell_i$ and successive heights $f_i$ starting at $f_0=0$. Put $N=n-8$ and take $h_i=\lceil N\ell_i\rceil$. Their sum is strictly less than $N+9$, so add the deficit to the last step to reach $n$. For one uniform $U$ in $[0,1)$ take $Y_i=\lfloor Nf_i+U\rfloor$ and $k_i=Y_i-Y_{i-1}$. Endpoints stay zero. Each difference takes at most two adjacent integer values with mean $N(f_i-f_{i-1})$, hence variance at most $1/4$. Thus
+\[
+ \mathbb E\sum k_i^2/h_i\le N\sum (f_i-f_{i-1})^2/\ell_i+9/4\le n.
+\]
+Some rounding is admissible. Cumulative excess over $N\ell_i$ lies between zero and eight, giving horizontal vertex error at most $8/n$. Vertical error is at most $(1+8/2)/n$ since $|f_i|\le1/2$. Use the placement from a minimizing tuple for a representative containing the rounded hull up to reflections. Composing with these reflections preserves the bound $|d-b|\le1$ on the absolute shear, so vertical error after placement is at most $13/n$. Convexity covers the intervening segments after enlargement. The same rectangle enlargement works for every such bridge. By Theorem~\ref{nine} and \eqref{box}, $M\le v+84/n+416/n^2$.
+
+Since $Q_n\le4$ and $F_n-1=O(n^{-3}\log n)$, we have $Q_n=M+O(1/n)$. At $n=2$ the only maximal hull up to reflection is the central tent triangle, so $Q_2=1/4$. The series telescopes and its differences are absolutely summable.
+\end{proof}
+
+\paragraph{Cost of the formula.}
+After $J$ differences the expression in parentheses is exactly $Q_{2^{J+1}}$. The truncation error is $O(2^{-J})$. In contrast, direct evaluation at mesh $n$ takes $L^m$ hulls, each with at most $10m$ input points. Even generating the list of bridges is a separate cost. The estimate on the tail provides no comparable bound on running time.
+
+\paragraph{A finite example (outside the formalization).}
+At $n=4$ the two representatives, in integer coordinates before division by four, have interior vertices
+$(1,-1),(3,1)$ and $(2,-2)$ respectively. The script \texttt{example.py} in the supplement enumerates $500^2$ choices including multiplicities. It finds 123 distinct values of $128V_\omega$, with minimum 46 attained 1600 times. Rational comparison after raising to the power 128 gives
+\[
+ 0.373822936951683\le Q_4<0.373822936951684.
+\]
+This illustrates the sum and gives no certified precision for $M$.
+
+
+\section{An explicit cover by a truncated circular roof}
+
+The series characterizes the limit without identifying a minimizing body. We now give a separate, non-formalized construction. It uses only the bridge formulation and gives
+\[
+ M\le \frac5{16}+\frac{\pi}{8}
+                -\frac12\arctan\frac58 <0.426 .
+\]
+Let $P=5/16$, $m=(1-4P^2)/(4P)=39/80$, $a=4P^2/(1+4P^2)$
+and $e(t)=\sqrt{t(1-t)}$.
+Take the region between $0$ and the symmetric concave roof $R$ that
+equals $P+mt$ on $[0,a]$ and $e(t)$ on $[a,1/2]$.
+The two pieces meet tangentially. Direct integration gives the displayed
+area. For the decimal estimate, $\pi/4-\arctan(5/8)=\arctan(3/13)$, and using the first three nonzero terms of its alternating series gives an upper bound. We have
+\[
+ R(t)\ge e(t),\qquad R(t)\ge P+mt(1-t).
+\]
+For the second inequality on the circular arc,
+$u-mu^2$ is increasing up to $u=1/2$ and
+$e(a)-me(a)^2=P+ma^2$.
+
+Write $\langle f,g\rangle=\int_0^1 f'g'$ for the bridge inner product.
+For $x<y<z$ set $b=(y-x)/(z-x)$ and
+$k(t)=\max\{0,\min\{(1-b)(t-x),b(z-t)\}\}$.
+Then $\langle f,k\rangle=f(y)-(1-b)f(x)-bf(z)$,
+and $\|k\|^2=(y-x)(z-y)/(z-x)\le e(y)^2$.
+The graph of $f$ fits after adding an affine function if and only if
+for every such triple
+\[
+ -T(k)\le\langle f,k\rangle\le R(y),\qquad
+ T(k)=(1-b)R(x)+bR(z).
+\]
+Indeed the allowable value at each point imposes a closed strip on the
+two affine parameters. The criterion for three strips follows by
+interpolating the two end values. Planar Helly and compactness after
+adjoining the strips at $0,1$ give the assertion.
+
+The upper inequality is automatic. If neither sign fits, two tents
+$k_1,k_2$ give opposite lower violations. Cauchy--Schwarz yields
+\[
+ F:=\|k_1-k_2\|^2>(T(k_1)+T(k_2))^2
+ \ge 4P(T(k_1)+T(k_2))-4P^2.
+\]
+Order the peaks $y<Y$, perturbing in case of equality by strictness.
+To disprove this strict linearized inequality, it suffices to take
+supports $[0,Y]$ or $[0,1]$ for $k_1$ and $[y,1]$ or $[0,1]$ for $k_2$.
+Indeed, vary a left endpoint $x$ holding its peak and right endpoint
+fixed. In the variable $u=1-b$ we have $ux=uz-(z-y)$.
+The norm squared is affine, $T$ is concave by perspective, and
+the negative inner product is convex on each side of the opposite peak,
+since its variable part is $u k_2(x)+(1-u)k_2(z)$ when varying $k_1$,
+and the opposite tent is convex on either side of its peak.
+Thus $F-4P\sum T$ is maximized at endpoints on each piece.
+The right endpoint argument follows by reflection. For fixed peaks the only possible interior breakpoint is the other peak. Replacing a later endpoint leaves each previously selected endpoint in the same list of choices. Compactness allows degenerate
+supports, with zero kernel and threshold equal to the roof at the peak.
+Replace any such support by the shorter of the listed choices.
+Its threshold cannot increase, and the resulting inner product is
+nonpositive by convexity of the opposite tent on that interval.
+
+For two full supports $F=d(1-d)$ with $d=Y-y$.
+For one short support, by reflection
+$F=y(Y-y)/Y+Y(1-Y)\le 5Y/4-Y^2\le25/64=4P^2$.
+These cases are impossible since $T(k_i)\ge P$.
+For two short supports put $C=y(1-Y)\le(1-d)^2/4$.
+The inner product is $-Cd/[Y(1-y)]$, hence
+\[
+ F=\frac{d[(1-d)d+4C]}{d+C},\qquad
+ T(k_1)+T(k_2)\ge2P+2mC.
+\]
+Consequently $F-\lambda C>25/64$ with $\lambda=8Pm=39/32$.
+For $d\le1/4$, the arithmetic--geometric mean inequality gives
+\[
+ F-\lambda C=(4+\lambda)d-\frac{d^2(3+d)}{d+C}-\lambda(d+C)
+ \le d(4+\lambda-2\sqrt{3\lambda})<25/64.
+\]
+For $d\ge1/4$, $\partial_C F=(3+d)d^2/(d+C)^2
+\ge(13/4)(16/25)^2>\lambda$.
+At $C=(1-d)^2/4$, the gap
+$25/64+\lambda C-F$ equals
+\[
+ \frac{89-412d+484d^2+39d^4}{128(1+d)^2}>0
+\]
+since the quadratic has negative discriminant. This final contradiction
+proves universality.
+
+
+
+\section{Formal statements and scope}
+In the accompanying Lean archive, \texttt{F1.article} combines attainment, equality of the two sets of attainable areas, the uniform comparison, the limit and absolute summability. The pointwise statement about a particular missed cover is \texttt{F1.Nine.witness}. Equality of attainable areas alone would not imply that statement.
+The equivalence with the absolutely continuous formulation is
+\texttt{F1.isBridge\_iff\_classical}. See \texttt{MAP.md} for the grid and truncation declarations.
+
+The check uses Lean 4.24.0 and mathlib v4.24.0. With dependencies configured as in the archive, run
+\begin{verbatim}
+python -X utf8 verify.py --jobs 4
+\end{verbatim}
+The checker rebuilds 86 modules, inspects the axioms of 16 declarations and tests three deliberately altered statements. The formalization uses classical choice for the representative family and the area table. It does not provide an executable implementation of the entire enumeration.
+
+The series answers Question 5.3 in an effective form. A simpler closed expression, an explicit minimizing cover and the smallest sufficient number of segments remain open here.
+
+\paragraph{Research process.}
+The author set the research direction and review criteria. OpenAI Codex agents developed the mathematical arguments, ran computational checks, surveyed the literature, drafted the manuscript and wrote the Lean formalization. A separate Codex agent compared the mathematical statements in an earlier draft with the Lean source. This comparison and the Lean kernel checks are distinct from external peer review.
+\begin{thebibliography}{9}
+\bibitem{o} D. Ognissanti, \emph{Unit arcs with prescribed chord: a one-parameter refinement of Moser's worm problem}, arXiv:2612.07404v3 (2026).
+\bibitem{o2} D. Ognissanti, \emph{Unit arcs with prescribed chord}, arXiv:2612.07404v2 (2026).
+\bibitem{pww} C. Panraksa, J. E. Wetzel and W. Wichiramala, Covering $n$-segment unit arcs is not sufficient, \emph{Discrete Comput. Geom.} \textbf{37} (2007), 297--299. doi:10.1007/s00454-006-1258-7.
+\end{thebibliography}
+\end{document}
+
+
+
+
+
